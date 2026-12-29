@@ -8,11 +8,12 @@ These conventions apply to **every AdrusApp repo**. They exist so three people c
 
 ## Branches & PRs (GitHub Flow)
 
-- `main` is always deployable. **No direct pushes** — every change is a PR.
+- `main` is the only long-lived integration branch. Start short-lived branches from `main` and target `main` in pull requests. There is no separate `develop` branch in maintained repositories.
+- Keep `main` deployable. **No direct pushes** — every change is a PR.
 - Branch names: `feat/<slug>`, `fix/<slug>`, `chore/<slug>`.
 - Keep PRs small and focused; open a **draft PR** early for work in progress.
 - **Squash merge** only — one commit per PR on `main`.
-- For `adrus-backend` and `adrus-frontend`, merges do not deploy. Push a new `dev-*` tag for development or a `prod-*` tag for production in each repository you want to release. See `adrus-frontend/docs/deployment.md`.
+- For `adrus-backend` and `adrus-frontend`, merges do not deploy. In each repository, push a `dev-*` tag on the selected `main` commit. After verification, push a `prod-*` tag on that same commit. See `adrus-frontend/docs/deployment.md`.
 - Reviewer: the most relevant other developer (CODEOWNERS auto-requests them).
 - Link the issue in the description (`Closes #123`) so the board updates itself.
 
