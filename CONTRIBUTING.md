@@ -12,6 +12,7 @@ These conventions apply to **every AdrusApp repo**. They exist so three people c
 - Branch names: `feat/<slug>`, `fix/<slug>`, `chore/<slug>`.
 - Keep PRs small and focused; open a **draft PR** early for work in progress.
 - **Squash merge** only — one commit per PR on `main`.
+- For `adrus-backend` and `adrus-frontend`, merges do not deploy. Push a new `dev-*` tag for development or a `prod-*` tag for production in each repository you want to release. See `adrus-frontend/docs/deployment.md`.
 - Reviewer: the most relevant other developer (CODEOWNERS auto-requests them).
 - Link the issue in the description (`Closes #123`) so the board updates itself.
 
