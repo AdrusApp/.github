@@ -1,0 +1,54 @@
+name: Conventional Commits
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check commit messages
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate new non-merge commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 .github/scripts/commits.py check "$BASE..$HEAD_SHA"
+
+  changelog:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: publish-changelog
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Publish CHANGELOG.md on the changelog branch
+        run: |
+          output="$RUNNER_TEMP/CHANGELOG.md"
+          python3 .github/scripts/commits.py generate > "$output"
+          if git show-ref --verify --quiet refs/remotes/origin/changelog; then
+            git switch --track origin/changelog
+          else
+            git switch --orphan changelog
+          fi
+          cp "$output" CHANGELOG.md
+          git add CHANGELOG.md
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'docs: refresh changelog'
+          git push origin HEAD:refs/heads/changelog

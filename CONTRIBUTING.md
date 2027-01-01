@@ -12,20 +12,24 @@ These conventions apply to **every AdrusApp repo**. They exist so three people c
 - Keep `main` deployable. **No direct pushes** — every change is a PR.
 - Branch names: `feat/<slug>`, `fix/<slug>`, `chore/<slug>`.
 - Keep PRs small and focused; open a **draft PR** early for work in progress.
-- **Squash merge** only — one commit per PR on `main`.
+- Use **Create a merge commit** or **Rebase and merge**. Squash merging is disabled.
 - For `adrus-backend` and `adrus-frontend`, merges do not deploy. In each repository, push a `dev-*` tag on the selected `main` commit. After verification, push a `prod-*` tag on that same commit. See `adrus-frontend/docs/deployment.md`.
-- Reviewer: the most relevant other developer (CODEOWNERS auto-requests them).
+- Request review from the most relevant teammate when useful. No approvals are required.
 - Link the issue in the description (`Closes #123`) so the board updates itself.
 
 ## Commits — Conventional Commits
 
 ```
-<type>: <summary in the imperative>
+<type>[(scope)][!]: <summary in the imperative>
 ```
 
-`type` ∈ `feat` | `fix` | `chore` | `docs` | `refactor` | `test`.
+`type` ∈ `feat` | `fix` | `chore` | `docs` | `refactor` | `test` | `perf` | `ci` | `build` | `revert`.
 
-release-please turns these into version bumps and changelogs automatically, so the prefix matters.
+Use a short optional scope and add `!` for a breaking change. Examples include `fix(auth): handle expired sessions` and `feat(api)!: remove legacy endpoints`.
+
+GitHub Actions checks new non-merge commits on pull requests and pushes to `main`. Check a branch locally with `python3 .github/scripts/commits.py check origin/main..HEAD`.
+
+Each repository publishes a changelog from the history of `main`. Select the `changelog` branch in the relevant repository and open `CHANGELOG.md`. This keeps generated commits out of deployments. To refresh after a skipped CI run, run **Conventional Commits** manually on `main`. Versions and release tags stay manual.
 
 ## Bilingual rule (ar / en)
 
