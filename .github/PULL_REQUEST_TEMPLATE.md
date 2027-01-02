@@ -1,7 +1,7 @@
 ## Change and issue
 
 <!-- What changed and why? Link the issue with Refs #123 or Refs AdrusApp/repo#123.
-Use Closes only when this merge completes the entire issue. -->
+Keep the issue open until you demo the result to the team. Avoid automatic closing keywords. -->
 
 ## How I checked it
 
