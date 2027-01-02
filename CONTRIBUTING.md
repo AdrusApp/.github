@@ -1,6 +1,6 @@
 # How we work at Adrus
 
-Open the [Adrus Board](https://github.com/orgs/AdrusApp/projects) before starting work. Keep one issue per outcome, with one owner and a testable **Done when** sentence. Choose the main affected repository and link every related PR there. Use private `adrus-docs` for internal work without a code repository.
+Open the [Adrus Board](https://github.com/orgs/AdrusApp/projects/1/views/2) before starting work. Keep one issue per outcome, with one owner and a testable **Done when** sentence. Choose the main affected repository, add the issue to the [Backlog](https://github.com/orgs/AdrusApp/projects/1/views/3) and link every related PR there. Use private `adrus-docs` for internal work without a code repository.
 
 ## Keep the board current
 
