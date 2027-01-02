@@ -4,6 +4,7 @@ Changes on main, grouped by commit date.
 
 ## 2027-01-02
 
+- docs\: require a team demo before Done and simplify issue forms (`88818ea840d1`)
 - docs\: link directly to the daily board and backlog (`ac212a908865`)
 - docs\: simplify team workflow and shared issue and PR templates (`9dc29ade6264`)
 
