@@ -1,51 +1,33 @@
-name: 🐞 Bug report
-description: Something is broken or behaving wrong
-title: "[bug] "
-labels: ["type:bug"]
+name: Bug
+description: Report something broken
+labels: ["bug"]
 body:
   - type: dropdown
-    id: app
+    id: area
     attributes:
-      label: App
-      description: Which app is affected?
+      label: Area
+      multiple: true
       options:
         - Backend
         - Web
         - Dashboard
+        - Library
         - Mobile
         - Desktop
-    validations:
-      required: true
-  - type: dropdown
-    id: locale
+        - Infra
+        - Marketing
+        - Other
+  - type: textarea
+    id: outcome
     attributes:
-      label: Locale
-      description: Which language/layout shows the problem?
-      options:
-        - ar
-        - en
-        - both
+      label: What went wrong?
+      description: Give steps to reproduce and the actual result. Include the device and language if relevant.
     validations:
       required: true
   - type: textarea
-    id: what-happened
+    id: done
     attributes:
-      label: What happened?
-      description: Steps to reproduce, plus expected vs. actual behavior.
-      placeholder: |
-        1. Go to …
-        2. Click …
-        Expected: …
-        Actual: …
+      label: Done when
+      description: Give one observable result that proves the work is finished.
     validations:
       required: true
-  - type: textarea
-    id: environment
-    attributes:
-      label: Environment
-      description: Device, OS, browser/app version — whatever applies.
-  - type: textarea
-    id: evidence
-    attributes:
-      label: Screenshots / logs
-      description: Drag images in, or paste error output.

@@ -1,26 +1,32 @@
-name: ✅ Task
-description: A piece of work that isn't a bug or a feature (chore, infra, marketing…)
-title: "[task] "
-labels: ["type:chore"]
+name: Task
+description: Track maintenance, operations or marketing
 body:
   - type: dropdown
     id: area
     attributes:
       label: Area
+      multiple: true
       options:
         - Backend
         - Web
         - Dashboard
+        - Library
         - Mobile
         - Desktop
         - Infra
         - Marketing
+        - Other
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What needs doing?
+      description: Describe the work in one or two sentences.
     validations:
       required: true
   - type: textarea
-    id: what
+    id: done
     attributes:
-      label: What needs to be done?
-      description: Include the definition of done.
+      label: Done when
+      description: Give one observable result that proves the work is finished.
     validations:
       required: true

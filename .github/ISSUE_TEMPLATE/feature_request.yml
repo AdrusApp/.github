@@ -1,39 +1,33 @@
-name: ✨ Feature request
-description: Something new the product should do
-title: "[feat] "
-labels: ["type:feature"]
+name: Feature
+description: Suggest a new capability
+labels: ["enhancement"]
 body:
   - type: dropdown
-    id: app
+    id: area
     attributes:
-      label: App
-      description: Where does this feature live?
+      label: Area
+      multiple: true
       options:
         - Backend
         - Web
         - Dashboard
+        - Library
         - Mobile
         - Desktop
-        - Multiple
+        - Infra
+        - Marketing
+        - Other
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What should change?
+      description: Who needs this and what should they be able to do?
     validations:
       required: true
   - type: textarea
-    id: problem
+    id: done
     attributes:
-      label: Problem
-      description: What can't a user (or the team) do today?
+      label: Done when
+      description: Give one observable result that proves the work is finished.
     validations:
       required: true
-  - type: textarea
-    id: proposal
-    attributes:
-      label: Proposed solution
-      description: How should it work? Remember both languages (ar/en) if it adds UI copy.
-  - type: dropdown
-    id: priority
-    attributes:
-      label: Suggested priority
-      options:
-        - P0 — blocks launch
-        - P1 — next up
-        - P2 — when possible
