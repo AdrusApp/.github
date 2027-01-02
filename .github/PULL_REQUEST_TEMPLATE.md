@@ -1,13 +1,12 @@
-## What & why
+## Change and issue
 
-Closes #
+<!-- What changed and why? Link the issue with Refs #123 or Refs AdrusApp/repo#123.
+Use Closes only when this merge completes the entire issue. -->
 
-<!-- One or two sentences: what changes and why. -->
+## How I checked it
 
-## Checklist
+<!-- Give the command and result or a manual check. For UI, check Arabic RTL and English LTR and attach screenshots. -->
 
-- [ ] `npx tsc --noEmit` passes (and tests, where the repo has them)
-- [ ] If any user-facing copy changed: **both** `ar.json` and `en.json` updated
-- [ ] If UI changed: checked in **RTL (ar)** and LTR (en); screenshots attached
-- [ ] All non-merge commits follow Conventional Commits (e.g. `fix(auth): handle expired sessions`)
-- [ ] Self-reviewed the diff before requesting review
+## Remaining work
+
+<!-- Delete if none. Name the next person and step for a related PR, release or verification. -->

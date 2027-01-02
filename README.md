@@ -1,12 +1,5 @@
-# .github
+# Adrus team workflow
 
-Org-wide defaults for all **AdrusApp** repositories:
+Start with [Adrus Board](https://github.com/orgs/AdrusApp/projects) and [how we work](CONTRIBUTING.md).
 
-- **Issue forms** (bug / feature / task) and the **PR template** — automatically applied to every repo that doesn't define its own
-- **[CONTRIBUTING.md](CONTRIBUTING.md)** — how we branch, commit, review and label
-- **profile/README.md** — the org profile page
-- The **canonical label set** lives on this repo — sync it to any repo with:
-
-  ```bash
-  gh label clone AdrusApp/.github --repo AdrusApp/<repo> --force
-  ```
+This public repository supplies the organization’s default issue forms and PR template. Keep internal work in the appropriate private repository. The public organization profile lives in `profile/README.md`.
