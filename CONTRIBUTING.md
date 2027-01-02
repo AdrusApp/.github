@@ -6,16 +6,18 @@ Start with the [Daily board](https://github.com/orgs/AdrusApp/projects/1/views/2
 
 | Status | What to do |
 | --- | --- |
-| [Backlog](https://github.com/orgs/AdrusApp/projects/1/views/3) | Open one issue per goal. Say what needs to change and how you’ll know it works. |
-| Next | Pick up to three issues in priority order. Give each one an owner. |
-| Doing | Work on one issue at a time per person. |
+| [Backlog](https://github.com/orgs/AdrusApp/projects/1/views/3) | Anyone can add an idea. Open one issue per goal. Say what needs to change and how you’ll know it works. |
+| Next | Keep Next as short as possible. Agree as a team, rank by priority and give each issue one owner. |
+| Doing | Check Verify first. Work on one issue at a time per person. |
 | Verify | Check the result and demo it to the team. Keep the issue here until the demo. |
 | Done | After the demo, close the issue if it meets **Done when**. Otherwise, move it back to Doing. |
 
 - Keep decisions and related PRs on the issue. Use private `adrus-docs` for internal work without a code repo.
-- Stuck? Add `blocked`, say what you need and tag whoever can help. Remove the label once unblocked.
+- Stuck? Add `blocked`, say what you need and ask for help immediately. Remove the label once unblocked.
 - Dropped the work? Close as **not planned** and archive it.
-- Use 15 minutes each week for demos, blockers and the next three priorities.
+- Use 20 minutes each week. Spend 10 on demos, 5 on blockers and decisions, and 5 agreeing on Next. Skip status reports.
+
+Use `bug`, `enhancement` and `blocked` for everyday work. Board order sets priority. Each area has a primary contact and a backup listed in the private docs README. Anyone can contribute.
 
 ## Pull requests
 
